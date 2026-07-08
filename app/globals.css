@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fbfafb;
+  --ink: #0a0a0a;
+  --headline: #050505;
+  --card: #f9f8f9;
+  --card-grey: #e4e2e5;
+  --muted: #9a9a9a;
+  --accent: #b40008;
+  --footer: #141216;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-headline: var(--headline);
+  --color-card: var(--card);
+  --color-card-grey: var(--card-grey);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-footer: var(--footer);
+  --font-sans: var(--font-archivo), "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-archivo), "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+/* Thin dark rounded scrollbar, as in the reference capture */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2b2b;
+  border-radius: 999px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b2b2b transparent;
+}
+
+::selection {
+  background: #050505;
+  color: #fbfafb;
+}
+
+/* Visible keyboard focus that matches the design language */
+:where(a, button):focus-visible {
+  outline: 2px solid #050505;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Lenis owns scrolling when active — CSS smooth-scroll would fight its
+   per-frame programmatic scrolls and cause jitter. Native smooth scrolling
+   applies only when Lenis is not running (e.g. prefers-reduced-motion). */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis) {
+    scroll-behavior: auto;
+  }
+}
+
+/* Infinite marquee band (content duplicated 2x, so -50% loops seamlessly) */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Red-dot section kicker */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #1a1a1a;
+}
+.kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #b40008;
 }
